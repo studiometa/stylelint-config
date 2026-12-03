@@ -7,4 +7,4 @@
 
 ### Dependencies
 
-- Update `postcss-html` to v2, `stylelint-formatter-pretty` to v5, `stylelint-high-performance-animation` to v2, `stylelint-order` to v9, `stylelint-prettier` to v5.1 and `stylelint-scss` to v7
+- Update `@studiometa/stylelint-formatter-gitlab` to v1.2, `postcss-html` to v2, `stylelint-formatter-pretty` to v5, `stylelint-high-performance-animation` to v2, `stylelint-order` to v9, `stylelint-prettier` to v5.1 and `stylelint-scss` to v7
