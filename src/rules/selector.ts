@@ -20,7 +20,7 @@ export default {
      * .foo-bar__bar-foo--baz {}
      * ```
      */
-    'selector-class-pattern': [
+    'scss/selector-class-pattern': [
       /^[a-z0-9]+(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?(\[.+\])?$/,
       {
         resolveNestedSelectors: true,
