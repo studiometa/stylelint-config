@@ -1,6 +1,6 @@
 {
   "name": "@studiometa/stylelint-config",
-  "version": "4.1.1",
+  "version": "5.0.0",
   "description": "StyleLint Configuration",
   "type": "module",
   "main": "dist/index.js",
