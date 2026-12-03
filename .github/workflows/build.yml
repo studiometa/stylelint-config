@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    name: Build
+    name: Build and test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -23,6 +23,8 @@ jobs:
       - run: npm ci
 
       - run: npm run build
+
+      - run: npm test
 
   lint:
     name: Lint

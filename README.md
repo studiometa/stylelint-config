@@ -8,18 +8,16 @@
 
 ## Usage
 
-Install the package with your favorite package manager:
+The configuration needs stylelint 18 and Prettier 3. Install them with the package:
 
 ```bash
-yarn add --dev @studiometa/stylelint-config
-# or
-npm install --save-dev @studiometa/stylelint-config
+npm install --save-dev stylelint prettier @studiometa/stylelint-config
 ```
 
-Create a `.stylelintrc.js` in your project's root folder with the following:
+Create a `stylelint.config.js` file in your project's root folder with the following:
 
 ```js
-module.exports = {
+export default {
   extends: '@studiometa/stylelint-config',
 };
 ```
@@ -53,7 +51,3 @@ gh workflow run publish-and-release.yml -f version=major # or minor / patch
 To release prereleases, add a `.changelog/prerelease` file with one identifier (`alpha`, `beta` or `rc`): each merge with fragments then releases the next prerelease (`5.0.0-rc.0`, `5.0.0-rc.1`), on the `next` dist-tag on npm and as a prerelease on GitHub. The pull request that deletes the file releases the stable version. See [Prereleases](https://github.com/weareikko/changelog#prereleases).
 
 The workflow publishes with npm trusted publishing: it needs no npm token. If the publish job fails, use "Re-run failed jobs": npm skips a version that it already has.
-
-## TODO
-
-- Add tests (cf. [tests](https://github.com/stylelint/stylelint-config-recommended/blob/master/__tests__/index.test.js) from recommended configuration)

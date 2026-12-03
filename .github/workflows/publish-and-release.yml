@@ -24,8 +24,8 @@ permissions:
   contents: read
 
 jobs:
-  lint:
-    name: Lint
+  test:
+    name: Test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -39,11 +39,13 @@ jobs:
 
       - run: npm run lint
 
+      - run: npm test
+
   # Folds the fragments, bumps package.json, commits `Release <version>`, tags,
   # pushes and creates the GitHub release.
   release:
     name: Release
-    needs: lint
+    needs: test
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
     permissions:
