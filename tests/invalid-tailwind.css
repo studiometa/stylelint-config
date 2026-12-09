@@ -1,16 +1,6 @@
 @tailwind base;
 @tailwind utilities;
 
-.foo {
-  margin: theme(spacing.12);
-}
-
-@media (width >= theme(--breakpoint-xl)) {
-  .foo {
-    display: none;
-  }
-}
-
 @media (width >= --unknown(--breakpoint-xl)) {
   .foo {
     display: none;
@@ -19,6 +9,10 @@
 
 .bar {
   color: --unknown(red);
+}
+
+@utility delay-* {
+  animation-delay: calc(value(integer) * 1ms);
 }
 
 & .baz {

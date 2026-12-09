@@ -1,6 +1,6 @@
 ### Added
 
-- Support the Tailwind CSS 4 at-rules (`@theme`, `@source`, `@utility`, `@variant`, `@custom-variant`, `@apply`, `@reference`, `@config`, `@plugin`) and functions (`--alpha()`, `--spacing()`, `--theme()`), also in `.vue` files. The legacy `theme()` function is not supported: use `var()` or `--theme()`
+- Support the Tailwind CSS 4 at-rules (`@theme`, `@source`, `@utility`, `@variant`, `@custom-variant`, `@apply`, `@reference`, `@config`, `@plugin`) and functions (`--alpha()`, `--spacing()`, `--theme()`, `theme()`), also in `.vue` files, in `@media` queries, in nested `@media` blocks of `@utility`, and before `@import` rules
 
 ### Changed
 

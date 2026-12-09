@@ -13,7 +13,7 @@ const tailwindAtRules = [
   'config',
   'plugin',
 ];
-const tailwindFunctions = ['--alpha', '--spacing', '--theme'];
+const tailwindFunctions = ['--alpha', '--spacing', '--theme', 'theme'];
 
 export default {
   extends: ['stylelint-config-recommended', './rules/property-order.js', './rules/selector.js'],
@@ -24,10 +24,14 @@ export default {
     'at-rule-no-deprecated': [true, { ignoreAtRules: ['apply'] }],
     'at-rule-prelude-no-invalid': [true, { ignoreAtRules: tailwindAtRules }],
     'function-no-unknown': [true, { ignoreFunctions: tailwindFunctions }],
+    'no-invalid-position-at-import-rule': [true, { ignoreAtRules: tailwindAtRules }],
+    'no-invalid-position-declaration': [true, { ignoreAtRules: tailwindAtRules }],
     'media-query-no-invalid': [true, { ignoreFunctions: tailwindFunctions }],
     'declaration-property-value-no-unknown': [
       true,
-      { ignoreProperties: { '/.+/': new RegExp(`(${tailwindFunctions.join('|')})\\(`) } },
+      {
+        ignoreProperties: { '/.+/': new RegExp(`(^|[^\\w-])(${tailwindFunctions.join('|')})\\(`) },
+      },
     ],
     'nesting-selector-no-missing-scoping-root': [
       true,

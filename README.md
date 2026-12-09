@@ -8,7 +8,7 @@
 
 ## Usage
 
-The configuration lints plain CSS with native nesting and the [Tailwind CSS 4](https://tailwindcss.com/docs/functions-and-directives) directives and functions. It does not support SCSS or the legacy `theme()` function. It needs stylelint 18. Install it with the package:
+The configuration lints plain CSS with native nesting and the [Tailwind CSS 4](https://tailwindcss.com/docs/functions-and-directives) directives and functions. It does not support SCSS. It needs stylelint 18. Install it with the package:
 
 ```bash
 npm install --save-dev stylelint @studiometa/stylelint-config
