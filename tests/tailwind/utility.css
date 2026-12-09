@@ -1,0 +1,78 @@
+@utility tab-4 {
+  tab-size: 4;
+}
+
+@utility content-auto {
+  content-visibility: auto;
+}
+
+@utility scrollbar-hidden {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility full-border {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  & > * {
+    position: relative;
+  }
+}
+
+@utility tab-* {
+  tab-size: --value(--tab-size-*);
+  tab-size: --value(integer);
+  tab-size: --value([integer]);
+  tab-size: --value('inherit', 'initial', 'unset');
+  tab-size: --value(--tab-size-*, integer, [integer]);
+  tab-size: --value(integer, --default(4));
+}
+
+@utility leading-* {
+  line-height: --modifier(integer, --default(1));
+}
+
+@utility opacity-* {
+  opacity: --value([percentage]);
+  opacity: calc(--value(integer) * 1%);
+  opacity: --value(--opacity-*, [percentage]);
+}
+
+@utility inset-* {
+  inset: --spacing(--value(integer));
+  inset: --value([percentage], [length]);
+}
+
+@utility -inset-* {
+  inset: --spacing(--value(integer) * -1);
+  inset: calc(--value([percentage], [length]) * -1);
+}
+
+@utility text-* {
+  font-size: --value(--text-*, [length]);
+  line-height: --modifier(--leading-*, [length], [*]);
+}
+
+@utility aspect-* {
+  aspect-ratio: --value(--aspect-ratio-*, ratio, [ratio]);
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+
+  @media (width >= theme(--breakpoint-md)) {
+    padding-inline: 3rem;
+  }
+
+  @variant lg {
+    padding-inline: 4rem;
+  }
+}

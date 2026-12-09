@@ -1,0 +1,42 @@
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    padding-block: --spacing(2);
+    padding-inline: --spacing(5);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-white);
+    background-color: var(--color-violet-500);
+    border-radius: calc(infinity * 1px);
+    box-shadow: var(--shadow-md);
+
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-violet-700);
+      }
+    }
+  }
+}
+
+@layer utilities {
+  .tab-4 {
+    tab-size: 4;
+  }
+}

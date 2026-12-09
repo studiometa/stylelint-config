@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind utilities;
+
+@media (width >= --unknown(--breakpoint-xl)) {
+  .foo {
+    display: none;
+  }
+}
+
+.bar {
+  color: --unknown(red);
+}
+
+@utility delay-* {
+  animation-delay: calc(value(integer) * 1ms);
+}
+
+& .baz {
+  display: none;
+}

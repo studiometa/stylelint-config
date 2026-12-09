@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
 import stylelint from 'stylelint';
 
 /**
@@ -18,15 +19,33 @@ async function lint(file) {
 }
 
 test('a valid file has no warnings', async () => {
-  assert.deepEqual(await lint('./valid.scss'), []);
+  assert.deepEqual(await lint('./valid.css'), []);
 });
 
 test('an invalid file has the expected warnings', async () => {
-  assert.deepEqual(await lint('./invalid.scss'), [
-    '11:prettier/prettier',
-    '12:order/properties-order',
-    '14:rule-empty-line-before',
-    '15:scss/selector-class-pattern',
-    '7:prettier/prettier',
+  assert.deepEqual(await lint('./invalid.css'), [
+    '10:selector-class-pattern',
+    '15:selector-nested-pattern',
+    '20:nesting-selector-no-missing-scoping-root',
+    '20:no-descending-specificity',
+    '7:order/properties-order',
+    '9:rule-empty-line-before',
+  ]);
+});
+
+for (const file of readdirSync(new URL('./tailwind/', import.meta.url))) {
+  test(`the Tailwind CSS 4 fixture ${file} has no warnings`, async () => {
+    assert.deepEqual(await lint(`./tailwind/${file}`), []);
+  });
+}
+
+test('an invalid Tailwind CSS file has the expected warnings', async () => {
+  assert.deepEqual(await lint('./invalid-tailwind.css'), [
+    '11:declaration-property-value-no-unknown',
+    '15:function-no-unknown',
+    '18:nesting-selector-no-missing-scoping-root',
+    '1:at-rule-no-unknown',
+    '2:at-rule-no-unknown',
+    '4:media-query-no-invalid',
   ]);
 });

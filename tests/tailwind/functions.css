@@ -1,0 +1,41 @@
+.my-element {
+  width: --theme(--container-md, 100%);
+  margin: --spacing(4);
+  margin-block: calc(--spacing(2) * -1);
+  padding: 4px --spacing(1);
+  color: --alpha(var(--color-lime-300) / 50%);
+  border-color: --theme(--color-red-500);
+  outline-color: --theme(--color-red-500 inline);
+}
+
+@media (width >= --theme(--breakpoint-xl)) {
+  .my-element {
+    display: none;
+  }
+}
+
+@media (width >= theme(--breakpoint-l)) {
+  .my-element {
+    display: block;
+  }
+}
+
+@media (width < theme(--breakpoint-l)) {
+  .my-element {
+    display: flex;
+  }
+}
+
+.my-legacy-element {
+  --track-color: theme(colors.grey.90);
+
+  margin: theme('spacing.3') theme('spacing.4') !important;
+  border-radius: theme('borderRadius.xl');
+  transition: 0.3s background-color theme('transitionTimingFunction.out-quad');
+}
+
+@container (width >= --theme(--container-md)) {
+  .my-element {
+    display: grid;
+  }
+}

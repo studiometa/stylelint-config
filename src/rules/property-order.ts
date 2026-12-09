@@ -3,23 +3,12 @@ export default {
   rules: {
     'order/order': [
       'custom-properties',
-      'dollar-variables',
       {
         type: 'at-rule',
         name: 'import',
         hasBlock: false,
       },
-      {
-        type: 'at-rule',
-        name: 'include',
-        hasBlock: false,
-      },
       'declarations',
-      {
-        type: 'at-rule',
-        name: 'include',
-        hasBlock: true,
-      },
       'rules',
       {
         type: 'at-rule',

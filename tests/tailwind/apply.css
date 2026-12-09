@@ -1,0 +1,19 @@
+@reference '../../app.css';
+@reference 'tailwindcss';
+@reference '#app.css';
+
+h1 {
+  @apply text-2xl font-bold text-red-500;
+}
+
+.select2-dropdown {
+  @apply rounded-b-lg shadow-md;
+}
+
+.select2-results__group {
+  @apply hover:bg-red-500 md:focus:underline dark:text-white/50 w-[calc(100%-2rem)] -mt-4 !important;
+}
+
+.foo-bar {
+  @apply tw:flex tw:hover:underline bg-(--my-color) p-[--spacing(4)] mt-4!;
+}

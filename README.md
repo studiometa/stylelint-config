@@ -8,10 +8,10 @@
 
 ## Usage
 
-The configuration needs stylelint 18 and Prettier 3. Install them with the package:
+The configuration lints plain CSS with native nesting and the [Tailwind CSS 4](https://tailwindcss.com/docs/functions-and-directives) directives and functions. It does not support SCSS. It needs stylelint 18. Install it with the package:
 
 ```bash
-npm install --save-dev stylelint prettier @studiometa/stylelint-config
+npm install --save-dev stylelint @studiometa/stylelint-config
 ```
 
 Create a `stylelint.config.js` file in your project's root folder with the following:
@@ -22,13 +22,7 @@ export default {
 };
 ```
 
-It is recommended to use [Prettier](https://prettier.io/) in your project for a more opinionated linting and formatting of your files. To do so, you can use the `prettier` configuration sent in this package. Add a `.prettierrc` file at the root of your project and set the StyleLint configuration as follow:
-
-```js
-module.exports = {
-  extends: '@studiometa/stylelint-config/prettier',
-};
-```
+The configuration does not check formatting. Format your CSS with a formatter, for example [oxfmt](https://oxc.rs/docs/guide/usage/formatter) or [Prettier](https://prettier.io/).
 
 ## Contributing
 

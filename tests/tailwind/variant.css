@@ -1,0 +1,47 @@
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant theme-dark (&:where([data-theme=dark], [data-theme=dark] *));
+@custom-variant theme-midnight (&:where([data-theme='midnight'] *));
+@custom-variant aria-asc (&[aria-sort='ascending']);
+@custom-variant hover (&:hover);
+
+@custom-variant theme-light {
+  &:where([data-theme='light'] *) {
+    @slot;
+  }
+}
+
+@custom-variant any-hover {
+  @media (any-hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant supports-grid {
+  @supports (display: grid) {
+    @slot;
+  }
+}
+
+.my-element {
+  background: white;
+
+  @variant dark {
+    background: black;
+  }
+
+  @variant hover:focus {
+    background: black;
+  }
+
+  @variant hover, focus {
+    background: black;
+  }
+
+  @variant md {
+    @variant hover {
+      background: black;
+    }
+  }
+}

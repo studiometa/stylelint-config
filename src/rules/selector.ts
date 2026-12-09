@@ -1,7 +1,5 @@
 export default {
-  plugins: ['stylelint-scss'],
   rules: {
-    'scss/selector-no-redundant-nesting-selector': true,
     /**
      * See https://regex101.com/r/4jSx2O/4 to test the regex,
      * matches the following:
@@ -20,19 +18,15 @@ export default {
      * .foo-bar__bar-foo--baz {}
      * ```
      */
-    'scss/selector-class-pattern': [
+    'selector-class-pattern':
       /^[a-z0-9]+(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?(\[.+\])?$/,
-      {
-        resolveNestedSelectors: true,
-      },
-    ],
     'selector-max-compound-selectors': 3,
     /**
      * Disallow BEM nested selectors such as `&__foo` and `&--foo`.
      * See https://regex101.com/r/pU0j5e/2 to test the regex which matches, and
      * therefore allows the following nested selectors:
      *
-     * ```scss
+     * ```css
      * &.foo
      * .foo
      * .foo &

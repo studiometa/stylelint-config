@@ -1,22 +1,42 @@
+/**
+ * Tailwind CSS 4 at-rules and functions.
+ * See https://tailwindcss.com/docs/functions-and-directives
+ */
+const tailwindAtRules = [
+  'theme',
+  'source',
+  'utility',
+  'variant',
+  'custom-variant',
+  'apply',
+  'reference',
+  'config',
+  'plugin',
+];
+const tailwindFunctions = ['--alpha', '--spacing', '--theme', 'theme'];
+
 export default {
-  customSyntax: 'postcss-scss',
-  extends: [
-    'stylelint-config-recommended',
-    'stylelint-config-recommended-scss',
-    './rules/property-order.js',
-    './rules/selector.js',
-  ],
-  plugins: ['stylelint-high-performance-animation', 'stylelint-prettier'],
+  extends: ['stylelint-config-recommended', './rules/property-order.js', './rules/selector.js'],
+  plugins: ['stylelint-high-performance-animation'],
   rules: {
-    'prettier/prettier': true,
     'plugin/no-low-performance-animation-properties': [true, { ignore: 'paint-properties' }],
-    'scss/at-rule-no-unknown': [
+    'at-rule-no-unknown': [true, { ignoreAtRules: tailwindAtRules }],
+    'at-rule-no-deprecated': [true, { ignoreAtRules: ['apply'] }],
+    'at-rule-prelude-no-invalid': [true, { ignoreAtRules: tailwindAtRules }],
+    'function-no-unknown': [true, { ignoreFunctions: tailwindFunctions }],
+    'no-invalid-position-at-import-rule': [true, { ignoreAtRules: tailwindAtRules }],
+    'no-invalid-position-declaration': [true, { ignoreAtRules: tailwindAtRules }],
+    'media-query-no-invalid': [true, { ignoreFunctions: tailwindFunctions }],
+    'declaration-property-value-no-unknown': [
       true,
       {
-        ignoreAtRules: ['tailwind', 'apply', 'variants', 'responsive', 'screen'],
+        ignoreProperties: { '/.+/': new RegExp(`(^|[^\\w-])(${tailwindFunctions.join('|')})\\(`) },
       },
     ],
-    'at-rule-no-deprecated': [true, { ignoreAtRules: ['apply'] }],
+    'nesting-selector-no-missing-scoping-root': [
+      true,
+      { ignoreAtRules: ['utility', 'variant', 'custom-variant'] },
+    ],
     'rule-empty-line-before': [
       'always',
       {
