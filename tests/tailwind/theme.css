@@ -1,0 +1,56 @@
+@theme {
+  --*: initial;
+  --color-*: initial;
+  --font-display: 'Satoshi', 'sans-serif';
+  --breakpoint-3xl: 120rem;
+  --color-avocado-100: oklch(0.99 0 0);
+  --color-avocado-200: oklch(0.98 0.04 113.22);
+  --ease-fluid: cubic-bezier(0.3, 0, 0, 1);
+  --spacing: 4px;
+  --tab-size-github: 8;
+  --default-ring-width: 3px;
+  --default-ring-color: var(--color-blue-500);
+  --text-tiny: 0.625rem;
+  --text-tiny--line-height: 1.5rem;
+  --animate-fade-in-scale: fade-in-scale 0.3s ease-out;
+  --animate-spin: spin 1s linear infinite;
+
+  @keyframes fade-in-scale {
+    0% {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+}
+
+@theme static {
+  --color-primary: var(--color-red-500);
+  --color-secondary: var(--color-blue-500);
+}
+
+@theme inline static {
+  --color-tertiary: var(--color-green-500);
+}
+
+@theme reference {
+  --color-quaternary: #fff;
+}
+
+@theme default {
+  --color-quinary: #000;
+}

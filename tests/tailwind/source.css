@@ -1,0 +1,6 @@
+@source '../node_modules/@my-company/ui-lib';
+@source not '../src/components/legacy';
+@source inline('underline');
+@source inline('{hover:,focus:,}underline');
+@source inline('{hover:,}bg-red-{50,{100..900..100},950}');
+@source not inline('{hover:,focus:,}bg-red-{50,{100..900..100},950}');

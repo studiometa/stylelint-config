@@ -1,0 +1,21 @@
+.my-element {
+  width: --theme(--container-md, 100%);
+  margin: --spacing(4);
+  margin-block: calc(--spacing(2) * -1);
+  padding: 4px --spacing(1);
+  color: --alpha(var(--color-lime-300) / 50%);
+  border-color: --theme(--color-red-500);
+  outline-color: --theme(--color-red-500 inline);
+}
+
+@media (width >= --theme(--breakpoint-xl)) {
+  .my-element {
+    display: none;
+  }
+}
+
+@container (width >= --theme(--container-md)) {
+  .my-element {
+    display: grid;
+  }
+}

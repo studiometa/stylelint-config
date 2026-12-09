@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
 import stylelint from 'stylelint';
 
 /**
@@ -29,5 +30,24 @@ test('an invalid file has the expected warnings', async () => {
     '20:no-descending-specificity',
     '7:order/properties-order',
     '9:rule-empty-line-before',
+  ]);
+});
+
+for (const file of readdirSync(new URL('./tailwind/', import.meta.url))) {
+  test(`the Tailwind CSS 4 fixture ${file} has no warnings`, async () => {
+    assert.deepEqual(await lint(`./tailwind/${file}`), []);
+  });
+}
+
+test('an invalid Tailwind CSS file has the expected warnings', async () => {
+  assert.deepEqual(await lint('./invalid-tailwind.css'), [
+    '14:media-query-no-invalid',
+    '1:at-rule-no-unknown',
+    '21:declaration-property-value-no-unknown',
+    '24:nesting-selector-no-missing-scoping-root',
+    '2:at-rule-no-unknown',
+    '5:declaration-property-value-no-unknown',
+    '5:function-no-unknown',
+    '8:media-query-no-invalid',
   ]);
 });

@@ -1,0 +1,11 @@
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss';
+@import 'tailwindcss' prefix(tw);
+@import 'tailwindcss' important;
+@import 'tailwindcss' source('../src');
+@import 'tailwindcss' source(none);
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import '../brand/theme.css';
