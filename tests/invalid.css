@@ -2,13 +2,8 @@ html {
   position: absolute;
   display: block;
 
-  &:hover .foo {
-    display: none;
-    @apply block
-  }
-
   .foo {
-    display:block;
+    display: block;
     position: absolute;
   }
   &:hover {
@@ -16,4 +11,12 @@ html {
       display: none;
     }
   }
+
+  &__element {
+    display: none;
+  }
+}
+
+& .foo {
+  display: none;
 }

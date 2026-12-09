@@ -43,17 +43,12 @@
     "@studiometa/stylelint-formatter-gitlab": "^1.2.0",
     "postcss": "^8.5.6",
     "postcss-html": "^2.0.0",
-    "postcss-scss": "^4.0.9",
     "stylelint-config-recommended": "^19.0.0",
-    "stylelint-config-recommended-scss": "^18.0.0",
     "stylelint-formatter-pretty": "^5.0.0",
     "stylelint-high-performance-animation": "^2.0.0",
-    "stylelint-order": "^9.0.0",
-    "stylelint-prettier": "^5.1.0",
-    "stylelint-scss": "^7.0.0"
+    "stylelint-order": "^9.0.0"
   },
   "peerDependencies": {
-    "prettier": ">=3.0.0",
     "stylelint": "^18.0.0"
   }
 }

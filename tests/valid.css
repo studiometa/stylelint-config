@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+
+@source '../templates';
+
+@theme {
+  --color-brand: #f00;
+  --spacing-gutter: 2rem;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@media (width >= --theme(--breakpoint-md)) {
+  .foo-bar__baz {
+    display: none;
+  }
+}
+
+@utility full-border {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.foo-bar {
+  --size: 1rem;
+
+  position: absolute;
+  display: block;
+  width: var(--size);
+  margin: --spacing(4);
+  color: var(--color-brand);
+  background-color: --alpha(var(--color-brand) / 50%);
+
+  &:hover {
+    color: red;
+  }
+
+  &.is-active {
+    @apply block hover:bg-red-500 w-[10px];
+  }
+
+  @variant dark {
+    color: blue;
+  }
+}
+
+.foo-bar__baz--qux {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
